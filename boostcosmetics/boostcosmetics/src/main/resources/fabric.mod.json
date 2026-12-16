@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "boostcosmetics",
+  "version": "${version}",
+  "name": "Boost Cosmetics",
+  "description": "FPS boost (up to 1000 FPS cap) plus 20 free cosmetics. Press K to open the menu.",
+  "authors": ["You"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": { "client": ["com.boostcosmetics.BoostCosmeticsClient"] },
+  "mixins": [{ "config": "boostcosmetics.mixins.json", "environment": "client" }],
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
