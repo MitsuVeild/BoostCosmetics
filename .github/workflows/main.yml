@@ -21,15 +21,17 @@ jobs:
         with:
           gradle-version: 9.2.1
       - name: Build
+        working-directory: boostcosmetics
         run: gradle build --no-daemon
       - name: Keep only the real mod jar
+        working-directory: boostcosmetics
         run: rm -f build/libs/*-sources.jar build/libs/*-dev.jar
       - uses: actions/upload-artifact@v4
         with:
           name: boostcosmetics-jar
-          path: build/libs/*.jar
+          path: boostcosmetics/build/libs/*.jar
       - name: Attach jar to the release
         if: github.event_name == 'release'
         uses: softprops/action-gh-release@v2
         with:
-          files: build/libs/*.jar
+          files: boostcosmetics/build/libs/*.jar
