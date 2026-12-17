@@ -1,7 +1,7 @@
 package com.boostcosmetics;
 
 import net.minecraft.client.render.OverlayTexture;
-import net.minecraft.client.render.RenderLayer;
+import net.minecraft.client.render.RenderLayers;
 import net.minecraft.client.render.VertexConsumer;
 import net.minecraft.client.render.command.OrderedRenderCommandQueue;
 import net.minecraft.client.render.entity.feature.FeatureRenderer;
@@ -28,10 +28,10 @@ public class CosmeticFeature extends FeatureRenderer<PlayerEntityRenderState, Pl
         Cosmetics.Cosmetic c = Cosmetics.ALL.get(Config.cosmetic);
         matrices.push();
         PlayerEntityModel model = getContextModel();
-        (c.onHead() ? model.head : model.body).rotate(matrices);
+        (c.onHead() ? model.head : model.body).applyTransform(matrices);
 
         final int lt = light;
-        queue.submitCustom(matrices, RenderLayer.getEntityCutoutNoCull(WHITE), (entry, vc) -> {
+        queue.submitCustom(matrices, RenderLayers.entityCutoutNoCull(WHITE), (entry, vc) -> {
             for (Cosmetics.Box box : c.boxes()) drawBox(entry, vc, box, lt);
         });
         matrices.pop();
